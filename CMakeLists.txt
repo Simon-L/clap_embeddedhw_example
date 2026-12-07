@@ -37,7 +37,7 @@ set_target_properties(deh-canvas PROPERTIES POSITION_INDEPENDENT_CODE ON
     CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
 
 add_library(embeddedhw-core STATIC
-    src/dsp.cpp
+    # src/dsp.cpp
     src/embedded.cpp
     src/gui.cpp
     src/param_sync.cpp

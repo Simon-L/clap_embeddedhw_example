@@ -88,7 +88,7 @@ class Synth
 
     static bool match(const Voice &v, int32_t noteId, int16_t port, int16_t channel, int16_t key);
     void endVoice(Voice &v, uint32_t time);
-    void updateRelease();
+  //   void updateRelease();
 
     double sampleRate_{48000};
     std::array<Voice, kVoices> voices_{};
@@ -96,10 +96,10 @@ class Synth
     VoiceListener *listener_{nullptr};
 
     Values target_{defaultValues()};
-    double cutoff_{0}, resonance_{0}, gain_{0};
-    double bendTarget_{0}, bend_{0}, cutoffOffsetTarget_{0}, cutoffOffset_{0};
+  //   double cutoff_{0}, resonance_{0}, gain_{0};
+  //   double bendTarget_{0}, bend_{0}, cutoffOffsetTarget_{0}, cutoffOffset_{0};
     double smooth_{0};
-    double attackStep_{0}, releaseCoef_{0};
+  //   double attackStep_{0}, releaseCoef_{0};
 };
 
 } // namespace sawfilter
