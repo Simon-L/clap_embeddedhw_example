@@ -4,7 +4,7 @@ if(APPLE)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "minimum macOS")
 endif()
 
-project(dev_embedded_plugin VERSION 0.1.0 LANGUAGES C CXX)
+project(embeddedhw_example VERSION 0.1.0 LANGUAGES C CXX)
 
 if(APPLE)
     enable_language(OBJCXX)
@@ -36,7 +36,7 @@ target_link_libraries(deh-canvas PRIVATE deh-warnings)
 set_target_properties(deh-canvas PROPERTIES POSITION_INDEPENDENT_CODE ON
     CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
 
-add_library(saw-filter-core STATIC
+add_library(embeddedhw-core STATIC
     src/dsp.cpp
     src/embedded.cpp
     src/gui.cpp
@@ -44,35 +44,35 @@ add_library(saw-filter-core STATIC
     src/params.cpp
     src/plugin.cpp
     src/render.cpp)
-target_include_directories(saw-filter-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_compile_definitions(saw-filter-core PRIVATE SAW_FILTER_VERSION="${PROJECT_VERSION}")
-target_link_libraries(saw-filter-core PUBLIC deh-clap-headers deh-canvas PRIVATE deh-warnings)
-set_target_properties(saw-filter-core PROPERTIES
+target_include_directories(embeddedhw-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_compile_definitions(embeddedhw-core PRIVATE EMBEDDEDHW_EXAMPLE_VERSION="${PROJECT_VERSION}")
+target_link_libraries(embeddedhw-core PUBLIC deh-clap-headers deh-canvas PRIVATE deh-warnings)
+set_target_properties(embeddedhw-core PROPERTIES
     POSITION_INDEPENDENT_CODE ON
     CXX_VISIBILITY_PRESET hidden
     OBJCXX_VISIBILITY_PRESET hidden
     VISIBILITY_INLINES_HIDDEN ON)
 
 if(APPLE)
-    target_sources(saw-filter-core PRIVATE gui_mac.mm)
+    target_sources(embeddedhw-core PRIVATE gui_mac.mm)
     set_source_files_properties(gui_mac.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
-    target_link_libraries(saw-filter-core PUBLIC "-framework Cocoa")
+    target_link_libraries(embeddedhw-core PUBLIC "-framework Cocoa")
 else()
     find_package(X11 REQUIRED)
-    target_sources(saw-filter-core PRIVATE src/gui_x11.cpp)
-    target_link_libraries(saw-filter-core PUBLIC X11::X11)
+    target_sources(embeddedhw-core PRIVATE src/gui_x11.cpp)
+    target_link_libraries(embeddedhw-core PUBLIC X11::X11)
 endif()
 
-add_library(saw_filter MODULE src/entry.cpp)
-target_link_libraries(saw_filter PRIVATE saw-filter-core deh-warnings)
+add_library(embeddedhw_example MODULE src/entry.cpp)
+target_link_libraries(embeddedhw_example PRIVATE embeddedhw-core deh-warnings)
 # built next to the host, never installed into the user's plugin folders
-set_target_properties(saw_filter PROPERTIES
+set_target_properties(embeddedhw_example PROPERTIES
     CXX_VISIBILITY_PRESET hidden
     VISIBILITY_INLINES_HIDDEN ON
     LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 
 if(APPLE)
-    set_target_properties(saw_filter PROPERTIES
+    set_target_properties(embeddedhw_example PROPERTIES
         BUNDLE TRUE
         BUNDLE_EXTENSION clap
         MACOSX_BUNDLE_GUI_IDENTIFIER org.dev-embedded-host.saw-filter
@@ -81,11 +81,11 @@ if(APPLE)
         MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/Info.plist.in)
 else()
-    set_target_properties(saw_filter PROPERTIES PREFIX "" SUFFIX ".clap")
+    set_target_properties(embeddedhw_example PROPERTIES PREFIX "" SUFFIX ".clap")
     # the static libraries' symbols stay inside, so only clap_entry is exported
-    target_link_options(saw_filter PRIVATE -Wl,--exclude-libs,ALL)
+    target_link_options(embeddedhw_example PRIVATE -Wl,--exclude-libs,ALL)
     # clang's sanitizer runtimes live in the executable, so a module leaves them undefined
     if(NOT DEH_SANITIZE)
-        target_link_options(saw_filter PRIVATE -Wl,--no-undefined)
+        target_link_options(embeddedhw_example PRIVATE -Wl,--no-undefined)
     endif()
 endif()
