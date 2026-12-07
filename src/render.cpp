@@ -161,7 +161,7 @@ namespace
 {
 void drawHeader(Canvas &c, const Grid &R, const DisplayState &s)
 {
-    c.text(R(8, 6, 200, 8), "SAW FILTER", kText, R.u, Align::Start, Align::Start);
+    c.text(R(8, 6, 200, 8), "ValleyAudio Interzone", kText, R.u, Align::Start, Align::Start);
     char octave[16];
     std::snprintf(octave, sizeof(octave), "OCT %+d", s.octave);
     c.text(R(8, 6, 304, 8), octave, kDim, R.u, Align::End, Align::Start);
