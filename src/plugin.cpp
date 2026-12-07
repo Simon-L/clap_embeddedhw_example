@@ -115,7 +115,7 @@ bool remoteControlsPage(uint32_t index, clap_remote_controls_page_t *page)
     if (index != 0 || !page)
         return false;
     *page = {};
-    std::snprintf(page->section_name, sizeof(page->section_name), "Saw Filter");
+    std::snprintf(page->section_name, sizeof(page->section_name), "Embedded hardware example");
     page->page_id = 1;
     std::snprintf(page->page_name, sizeof(page->page_name), "Main");
     for (uint32_t i = 0; i < CLAP_REMOTE_CONTROLS_COUNT; ++i)
@@ -198,14 +198,14 @@ const void *extension(const char *id)
 
 const clap_plugin_descriptor_t kDescriptor = {
     CLAP_VERSION_INIT,
-    "org.dev-embedded-host.saw-filter",
-    "Saw Filter",
+    "org.dev-embedded-host.embeddedhw_example",
+    "Embedded hardware example",
     "dev_embedded_host",
     "",
     "",
     "",
     EMBEDDEDHW_EXAMPLE_VERSION,
-    "Eight voice saw into a resonant low pass, with a gui and an embedded hardware side",
+    "Embedded hardware example based on saw filter example",
     kFeatures,
 };
 
