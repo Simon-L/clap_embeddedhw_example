@@ -29,8 +29,8 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
 endif()
 
 # software canvas for the host views and the example plugin; pic as it goes into a plugin too
-add_library(deh-canvas STATIC lib/deh-src/canvas/canvas.cpp)
-target_include_directories(deh-canvas PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/lib/deh-src)
+add_library(deh-canvas STATIC lib/dev_embedded_host/src/canvas/canvas.cpp)
+target_include_directories(deh-canvas PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/lib/dev_embedded_host/src)
 target_link_libraries(deh-canvas PRIVATE deh-warnings)
 # hidden, so a plugin linking it exports only clap_entry
 set_target_properties(deh-canvas PROPERTIES POSITION_INDEPENDENT_CODE ON
