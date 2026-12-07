@@ -204,7 +204,7 @@ const clap_plugin_descriptor_t kDescriptor = {
     "",
     "",
     "",
-    SAW_FILTER_VERSION,
+    EMBEDDEDHW_EXAMPLE_VERSION,
     "Eight voice saw into a resonant low pass, with a gui and an embedded hardware side",
     kFeatures,
 };
