@@ -2,3 +2,6 @@
 	path = lib/clap
 	url = https://github.com/free-audio/clap.git
 	branch = next
+[submodule "lib/dev_embedded_host"]
+	path = lib/dev_embedded_host
+	url = https://github.com/baconpaul/dev_embedded_host
