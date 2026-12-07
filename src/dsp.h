@@ -16,9 +16,11 @@
 #define SAW_FILTER_DSP_H
 
 #include "params.h"
+#include "Interzone.hpp"
 
 #include <array>
 #include <cstdint>
+#include <memory>
 
 namespace sawfilter
 {
@@ -100,6 +102,9 @@ class Synth
   //   double bendTarget_{0}, bend_{0}, cutoffOffsetTarget_{0}, cutoffOffset_{0};
     double smooth_{0};
   //   double attackStep_{0}, releaseCoef_{0};
+
+  // Interzone
+  std::unique_ptr<Interzone> iz;
 };
 
 } // namespace sawfilter

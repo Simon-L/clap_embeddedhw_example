@@ -17,6 +17,7 @@ set(CMAKE_OBJCXX_STANDARD 20)
 set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
 set(CMAKE_OBJCXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_COLOR_DIAGNOSTICS ON)
 
 # clap, from its next branch for the embedded-hardware draft; headers only
 add_library(deh-clap-headers INTERFACE)
@@ -36,8 +37,10 @@ target_link_libraries(deh-canvas PRIVATE deh-warnings)
 set_target_properties(deh-canvas PROPERTIES POSITION_INDEPENDENT_CODE ON
     CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
 
+add_subdirectory(lib/ValleyInterzone-plugin)
+
 add_library(embeddedhw-core STATIC
-    # src/dsp.cpp
+    src/dsp_iz.cpp
     src/embedded.cpp
     src/gui.cpp
     src/param_sync.cpp
@@ -46,7 +49,7 @@ add_library(embeddedhw-core STATIC
     src/render.cpp)
 target_include_directories(embeddedhw-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_definitions(embeddedhw-core PRIVATE EMBEDDEDHW_EXAMPLE_VERSION="${PROJECT_VERSION}")
-target_link_libraries(embeddedhw-core PUBLIC deh-clap-headers deh-canvas PRIVATE deh-warnings)
+target_link_libraries(embeddedhw-core PUBLIC deh-clap-headers deh-canvas interzone_lib PRIVATE deh-warnings)
 set_target_properties(embeddedhw-core PROPERTIES
     POSITION_INDEPENDENT_CODE ON
     CXX_VISIBILITY_PRESET hidden
