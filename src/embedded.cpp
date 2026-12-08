@@ -148,7 +148,7 @@ bool HardwareAudio::handleEvent(const clap_event_header_t *ev, Synth &synth)
         if (!a || a->axis_count < 2 || id == CLAP_INVALID_ID || a->element_id != id)
             break;
         synth.setBend(a->values[0] * kBendSemitones);
-        synth.setCutoffOffset(a->values[1] * kSweepOctaves);
+        synth.setLfoDepth(a->values[1]);
         break;
     }
     case CLAP_EMBEDDED_HARDWARE_EVENT_RESET: {
@@ -157,7 +157,7 @@ bool HardwareAudio::handleEvent(const clap_event_header_t *ev, Synth &synth)
             break;
         if (coversPanel(r->panel_id, stickLPanel)) {
             synth.setBend(0);
-            synth.setCutoffOffset(0);
+            synth.setLfoDepth(0);
         }
         for (int f = 0; f < kFaces; ++f) {
             auto &key = faceKey_[(size_t)f];

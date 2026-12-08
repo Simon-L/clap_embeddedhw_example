@@ -62,6 +62,7 @@ class Synth
     // performance offsets on top of the params, smoothed like them
     void setBend(double semitones);
     void setCutoffOffset(double octaves);
+    void setLfoDepth(double depth);
 
     void noteOn(int key, double velocity, int32_t noteId, int16_t port, int16_t channel);
     // -1 in any field matches every value of it, as in clap's note events
@@ -105,6 +106,10 @@ class Synth
 
   // Interzone
   std::unique_ptr<Interzone> iz;
+  float mod_base = 0.0;
+  float glide_base = 0.0;
+  float mod_offset = 0.0;
+  float glide_offset = 0.0;
 };
 
 } // namespace sawfilter

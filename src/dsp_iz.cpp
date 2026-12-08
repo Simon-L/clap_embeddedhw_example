@@ -77,6 +77,9 @@ void Synth::setSampleRate(double sr)
     iz->module_params[Interzone::FILTER_CUTOFF_PARAM].setValue(target_[0] * 10.0);
     iz->module_params[Interzone::FILTER_Q_PARAM].setValue(target_[1] * 10.0);
     iz->module_params[Interzone::ENV_RELEASE_PARAM].setValue(target_[2]);
+
+    mod_base = iz->module_params[Interzone::FILTER_MOD_PARAM].getValue();
+    glide_base = iz->module_params[Interzone::FILTER_MOD_PARAM].getValue();
 }
 
 void Synth::reset()
@@ -104,14 +107,15 @@ void Synth::snapParams(const Values &v)
 
 void Synth::setBend(double semitones)
 {
-    // printf("setBend %f\n", semitones);
     iz->module_params[Interzone::FINE_PARAM].setValue(semitones * 0.05);
-    // bendTarget_ = std::clamp(semitones, -24.0, 24.0);
 }
 
-void Synth::setCutoffOffset(double octaves)
+void Synth::setCutoffOffset(double octaves) {}
+
+void Synth::setLfoDepth(double depth)
 {
-    // cutoffOffsetTarget_ = std::clamp(octaves, -8.0, 8.0);
+    mod_offset = depth * 0.5;
+    glide_offset = depth * 0.5;
 }
 
 // void Synth::updateRelease()
@@ -197,6 +201,8 @@ void Synth::render(float *left, float *right, uint32_t frames)
     iz->module_params[Interzone::FILTER_CUTOFF_PARAM].setValue(target_[0] * 10.0);
     iz->module_params[Interzone::FILTER_Q_PARAM].setValue(target_[1] * 10.0);
     iz->module_params[Interzone::ENV_RELEASE_PARAM].setValue(target_[2]);
+    // iz->module_params[Interzone::FILTER_MOD_PARAM].setValue(mod_base + mod_offset);
+    iz->module_params[Interzone::GLIDE_PARAM].setValue(glide_base + glide_offset);
     iz->getParams();
     while (done < frames) {
         uint32_t n = std::min<uint32_t>(kChunk, frames - done);
