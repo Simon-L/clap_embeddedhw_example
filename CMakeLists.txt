@@ -38,3 +38,4 @@ set_target_properties(deh-canvas PROPERTIES POSITION_INDEPENDENT_CODE ON
     CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
 
 add_subdirectory(plugins/ValleyAudio-Interzone)
+add_subdirectory(plugins/saw_filter)

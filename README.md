@@ -9,6 +9,12 @@ The commits were made incrementally so that the steps taken are clear
 
 ![](doc/screenshot.png)
 
+## Saw filter
+
+> `plugins/saw_filter`
+
+The original example in https://github.com/baconpaul/dev_embedded_host, a saw into a filter with a nice GUI. Thanks Paul!  
+
 ## ValleyAudio Interzone in a CLAP
 
 > `plugins/ValleyAudio-Interzone`
