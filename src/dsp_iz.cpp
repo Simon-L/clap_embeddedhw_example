@@ -74,6 +74,9 @@ void Synth::setSampleRate(double sr)
     iz->module_outputs[Interzone::ENV_POSITIVE_OUTPUT].setChannels(iz->numActiveVoices);
     iz->module_outputs[Interzone::ENV_NEGATIVE_OUTPUT].setChannels(iz->numActiveVoices);
 
+    iz->module_params[Interzone::FILTER_CUTOFF_PARAM].setValue(target_[0] * 10.0);
+    iz->module_params[Interzone::FILTER_Q_PARAM].setValue(target_[1] * 10.0);
+    iz->module_params[Interzone::ENV_RELEASE_PARAM].setValue(target_[2]);
 }
 
 void Synth::reset()
@@ -89,25 +92,19 @@ void Synth::setParam(clap_id id, double value)
     if (i < 0)
         return;
     target_[(size_t)i] = clampValue(i, value);
-    // if (id == kCutoff)
-    //     printf("kCutoff = %f\n", value);
 }
 
 void Synth::snapParams(const Values &v)
 {
     for (int i = 0; i < kNumParams; ++i) {
-        printf("%d %f\n", i, v[(size_t)i]);
+        // printf("%d %f\n", i, v[(size_t)i]);
         target_[(size_t)i] = clampValue(i, v[(size_t)i]);
     }
-    // cutoff_ = target_[0];
-    // resonance_ = target_[1];
-    // gain_ = dbToGain(target_[3]);
-    // updateRelease();
 }
 
 void Synth::setBend(double semitones)
 {
-    printf("setBend %f\n", semitones);
+    // printf("setBend %f\n", semitones);
     iz->module_params[Interzone::FINE_PARAM].setValue(semitones * 0.05);
     // bendTarget_ = std::clamp(semitones, -24.0, 24.0);
 }
@@ -199,7 +196,7 @@ void Synth::render(float *left, float *right, uint32_t frames)
     uint32_t done = 0;
     iz->module_params[Interzone::FILTER_CUTOFF_PARAM].setValue(target_[0] * 10.0);
     iz->module_params[Interzone::FILTER_Q_PARAM].setValue(target_[1] * 10.0);
-    iz->module_params[Interzone::ENV_RELEASE_PARAM].setValue(target_[2]/4.0);
+    iz->module_params[Interzone::ENV_RELEASE_PARAM].setValue(target_[2]);
     iz->getParams();
     while (done < frames) {
         uint32_t n = std::min<uint32_t>(kChunk, frames - done);
@@ -225,11 +222,9 @@ void Synth::render(float *left, float *right, uint32_t frames)
             // }
         // }
 
-        // double gainTarget = dbToGain(target_[3]);
+        double gain = dbToGain(target_[3]);
         for (uint32_t i = 0; i < n; ++i) {
-            // gain_ += (gainTarget - gain_) * smooth_;
-            // soft clip, so eight resonant voices at full volume stay below 0 dBFS
-            l[i] = (float)std::tanh(l[i] * 1.0);
+            l[i] = (float)std::tanh(l[i] * gain);
             r[i] = l[i];
         }
         done += n;

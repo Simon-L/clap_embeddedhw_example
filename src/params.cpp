@@ -119,21 +119,14 @@ std::string formatValue(clap_id id, double v)
     char buf[64];
     switch (id) {
     case kCutoff: {
-        double hz = cutoffHz(v);
-        if (hz >= 1000.0)
-            std::snprintf(buf, sizeof(buf), "%.2f kHz", hz / 1000.0);
-        else
-            std::snprintf(buf, sizeof(buf), "%.0f Hz", hz);
+        std::snprintf(buf, sizeof(buf), "%.0f %%", v * 100.0);
         break;
     }
     case kResonance:
         std::snprintf(buf, sizeof(buf), "%.0f %%", v * 100.0);
         break;
     case kRelease:
-        if (v < 1.0)
-            std::snprintf(buf, sizeof(buf), "%.0f ms", v * 1000.0);
-        else
-            std::snprintf(buf, sizeof(buf), "%.2f s", v);
+        std::snprintf(buf, sizeof(buf), "%.0f %%", v * 100.0);
         break;
     case kVolume:
         std::snprintf(buf, sizeof(buf), "%.1f dB", v);
@@ -160,14 +153,14 @@ bool parseValue(clap_id id, const char *text, double &v)
     bool milli = end[0] == 'm' && end[1] == 's';
     switch (id) {
     case kCutoff:
-        v = cutoffFromHz(kilo ? n * 1000.0 : n);
+        v = n / 100.0; //cutoffFromHz(kilo ? n * 1000.0 : n);
         break;
     case kResonance:
         // shown as a percentage, so read as one with or without the sign
         v = n / 100.0;
         break;
     case kRelease:
-        v = milli ? n / 1000.0 : n;
+        v = n / 100.0;
         break;
     default:
         v = n;

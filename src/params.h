@@ -47,9 +47,9 @@ struct ParamSpec
 
 // cutoff is stored 0..1 and shown in Hz, so a host's linear control sweeps it in octaves
 inline constexpr std::array<ParamSpec, kNumParams> kParams = {{
-    {kCutoff, "Cutoff", "Hz", 0.0, 1.0, 0.6666666666666666},
+    {kCutoff, "Cutoff", "", 0.0, 1.0, 0.6666666666666666},
     {kResonance, "Resonance", "", 0.0, 1.0, 0.3},
-    {kRelease, "Release", "s", 0.01, 4.0, 0.3},
+    {kRelease, "Release", "s", 0.01, 1.0, 0.075},
     {kVolume, "Volume", "dB", -60.0, 6.0, -6.0},
 }};
 
