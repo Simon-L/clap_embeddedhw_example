@@ -14,7 +14,7 @@
 
 #include "param_sync.h"
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 void ParamSync::beginGesture(int index)
@@ -100,4 +100,4 @@ ParamSync::FromMain ParamSync::takeFromMain()
     return r;
 }
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone

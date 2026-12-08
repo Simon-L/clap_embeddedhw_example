@@ -20,7 +20,7 @@
 
 #include "presets.hpp"
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 namespace
@@ -246,4 +246,4 @@ std::array<uint64_t, 2> Synth::heldKeys() const
     return keys;
 }
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone

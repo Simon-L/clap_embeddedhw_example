@@ -21,7 +21,7 @@
 #include <atomic>
 #include <cstdint>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 // params between the main and audio threads, wait-free; only each one's latest value crosses
@@ -69,6 +69,6 @@ class ParamSync
     uint32_t open_{0};
 };
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone
 
 #endif // SAW_FILTER_PARAM_SYNC_H

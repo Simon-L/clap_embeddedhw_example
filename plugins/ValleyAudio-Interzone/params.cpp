@@ -20,7 +20,7 @@
 #include <cstdlib>
 #include <cstring>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 namespace
@@ -201,4 +201,4 @@ bool loadState(const uint8_t *data, size_t size, Values &v)
     return true;
 }
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone

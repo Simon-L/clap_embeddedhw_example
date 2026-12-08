@@ -17,11 +17,11 @@
 #import <Cocoa/Cocoa.h>
 
 // objc classes are global across every bundle in the process, so the name carries a prefix
-@interface DevEmbeddedHostSawFilterView : NSView
-@property(nonatomic, assign) sawfilter::Gui *gui;
+@interface DevEmbeddedHostInterzoneView : NSView
+@property(nonatomic, assign) valleyaudio_interzone::Gui *gui;
 @end
 
-@implementation DevEmbeddedHostSawFilterView
+@implementation DevEmbeddedHostInterzoneView
 
 - (BOOL)isFlipped
 {
@@ -95,7 +95,7 @@
 
 @end
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 namespace
@@ -119,7 +119,7 @@ class MacView : public View
         auto *host = (__bridge NSView *)parent->cocoa;
         if (!host)
             return false;
-        view_ = [[DevEmbeddedHostSawFilterView alloc]
+        view_ = [[DevEmbeddedHostInterzoneView alloc]
             initWithFrame:NSMakeRect(0, 0, kGuiWidth, kGuiHeight)];
         view_.gui = &gui_;
         [host addSubview:view_];
@@ -149,7 +149,7 @@ class MacView : public View
 
   private:
     Gui &gui_;
-    DevEmbeddedHostSawFilterView *view_{nil};
+    DevEmbeddedHostInterzoneView *view_{nil};
     NSTimer *timer_{nil};
 };
 } // namespace
@@ -164,4 +164,4 @@ std::unique_ptr<View> makeView(Gui &gui)
     return std::make_unique<MacView>(gui);
 }
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone

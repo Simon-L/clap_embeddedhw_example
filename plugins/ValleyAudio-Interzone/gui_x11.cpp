@@ -19,7 +19,7 @@
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 namespace
@@ -216,4 +216,4 @@ std::unique_ptr<View> makeView(Gui &gui)
     return std::make_unique<X11View>(gui);
 }
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone

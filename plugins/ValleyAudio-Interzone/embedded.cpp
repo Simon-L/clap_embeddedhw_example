@@ -23,7 +23,7 @@
 #include <cstring>
 #include <vector>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 namespace
@@ -52,7 +52,7 @@ constexpr double kPi = 3.14159265358979323846;
 
 HardwareUi &ui(const clap_plugin_t *p)
 {
-    return SawFilter::from(p)->hardware();
+    return Interzone::from(p)->hardware();
 }
 
 template <typename T> const T *eventAs(const clap_event_header_t *ev)
@@ -197,7 +197,7 @@ void HardwareAudio::restart()
     lastHeld_ = {};
 }
 
-HardwareUi::HardwareUi(SawFilter &plugin) : plugin_(plugin) {}
+HardwareUi::HardwareUi(Interzone &plugin) : plugin_(plugin) {}
 
 void HardwareUi::init()
 {
@@ -835,4 +835,4 @@ const clap_plugin_embedded_hardware_t kEmbeddedExtension = {
     [](const clap_plugin_t *p) { ui(p).resume(); },
 };
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone

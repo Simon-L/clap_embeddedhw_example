@@ -21,14 +21,14 @@ namespace
 const clap_plugin_factory_t kFactory = {
     [](const clap_plugin_factory_t *) -> uint32_t { return 1; },
     [](const clap_plugin_factory_t *, uint32_t index) -> const clap_plugin_descriptor_t * {
-        return index == 0 ? &sawfilter::kDescriptor : nullptr;
+        return index == 0 ? &valleyaudio_interzone::kDescriptor : nullptr;
     },
     [](const clap_plugin_factory_t *, const clap_host_t *host,
        const char *id) -> const clap_plugin_t * {
         if (!host || !clap_version_is_compatible(host->clap_version) || !id ||
-            std::strcmp(id, sawfilter::kDescriptor.id) != 0)
+            std::strcmp(id, valleyaudio_interzone::kDescriptor.id) != 0)
             return nullptr;
-        return sawfilter::createPlugin(host);
+        return valleyaudio_interzone::createPlugin(host);
     },
 };
 } // namespace

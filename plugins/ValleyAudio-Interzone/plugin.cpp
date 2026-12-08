@@ -22,7 +22,7 @@
 #include <cstring>
 #include <vector>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 namespace
@@ -31,9 +31,9 @@ const char *const kFeatures[] = {CLAP_PLUGIN_FEATURE_INSTRUMENT, CLAP_PLUGIN_FEA
                                  CLAP_PLUGIN_FEATURE_STEREO, CLAP_PLUGIN_FEATURE_EMBEDDED_HARDWARE,
                                  nullptr};
 
-SawFilter *self(const clap_plugin_t *p)
+Interzone *self(const clap_plugin_t *p)
 {
-    return SawFilter::from(p);
+    return Interzone::from(p);
 }
 
 void pushGesture(const clap_output_events_t *out, uint16_t type, clap_id id)
@@ -209,7 +209,7 @@ const clap_plugin_descriptor_t kDescriptor = {
     kFeatures,
 };
 
-SawFilter::SawFilter(const clap_host_t *h) : host_(h)
+Interzone::Interzone(const clap_host_t *h) : host_(h)
 {
     synth_.setListener(this);
     plugin_.desc = &kDescriptor;
@@ -230,19 +230,19 @@ SawFilter::SawFilter(const clap_host_t *h) : host_(h)
     plugin_.on_main_thread = [](const clap_plugin_t *p) { self(p)->onMainThread(); };
 }
 
-SawFilter::~SawFilter()
+Interzone::~Interzone()
 {
     // the gui ends any drag it holds, which needs the rest of us
     gui_.reset();
 }
 
-void SawFilter::log(clap_log_severity s, const char *msg) const
+void Interzone::log(clap_log_severity s, const char *msg) const
 {
     if (hostLog_)
         hostLog_->log(host_, s, msg);
 }
 
-bool SawFilter::init()
+bool Interzone::init()
 {
     auto ext = [this](const char *id) { return host_->get_extension(host_, id); };
     hostParams_ = static_cast<const clap_host_params_t *>(ext(CLAP_EXT_PARAMS));
@@ -253,7 +253,7 @@ bool SawFilter::init()
     return true;
 }
 
-bool SawFilter::activate(double sr)
+bool Interzone::activate(double sr)
 {
     // a flush() while inactive changed the audio side's values; take them in first
     drainToMain();
@@ -266,25 +266,25 @@ bool SawFilter::activate(double sr)
     return true;
 }
 
-void SawFilter::reset()
+void Interzone::reset()
 {
     synth_.reset();
     hardware_.audio().restart();
 }
 
-void SawFilter::requestFlush() const
+void Interzone::requestFlush() const
 {
     if (hostParams_)
         hostParams_->request_flush(host_);
 }
 
-void SawFilter::beginEdit(int index)
+void Interzone::beginEdit(int index)
 {
     sync_.beginGesture(index);
     requestFlush();
 }
 
-void SawFilter::edit(int index, double value)
+void Interzone::edit(int index, double value)
 {
     value = clampValue(index, value);
     if (value == mainValues_[(size_t)index])
@@ -295,13 +295,13 @@ void SawFilter::edit(int index, double value)
     valueChangedOnMain(index);
 }
 
-void SawFilter::endEdit(int index)
+void Interzone::endEdit(int index)
 {
     sync_.endGesture(index);
     requestFlush();
 }
 
-void SawFilter::editOnce(int index, double value)
+void Interzone::editOnce(int index, double value)
 {
     if (clampValue(index, value) == mainValues_[(size_t)index])
         return;
@@ -310,7 +310,7 @@ void SawFilter::editOnce(int index, double value)
     endEdit(index);
 }
 
-void SawFilter::drainToMain()
+void Interzone::drainToMain()
 {
     Values v;
     auto changed = sync_.takeHostChanges(v);
@@ -322,21 +322,21 @@ void SawFilter::drainToMain()
     }
 }
 
-void SawFilter::valueChangedOnMain(int index)
+void Interzone::valueChangedOnMain(int index)
 {
     if (gui_)
         gui_->markDirty();
     hardware_.valueChanged(index);
 }
 
-void SawFilter::onMainThread()
+void Interzone::onMainThread()
 {
     drainToMain();
     if (gui_)
         gui_->tick();
 }
 
-bool SawFilter::paramValue(clap_id id, double *value)
+bool Interzone::paramValue(clap_id id, double *value)
 {
     int i = paramIndex(id);
     if (i < 0 || !value)
@@ -346,7 +346,7 @@ bool SawFilter::paramValue(clap_id id, double *value)
     return true;
 }
 
-bool SawFilter::createGui()
+bool Interzone::createGui()
 {
     if (gui_)
         return false;
@@ -354,12 +354,12 @@ bool SawFilter::createGui()
     return true;
 }
 
-void SawFilter::destroyGui()
+void Interzone::destroyGui()
 {
     gui_.reset();
 }
 
-void SawFilter::drainToAudio(const clap_output_events_t *out)
+void Interzone::drainToAudio(const clap_output_events_t *out)
 {
     auto m = sync_.takeFromMain();
     for (int i = 0; i < kNumParams; ++i) {
@@ -378,7 +378,7 @@ void SawFilter::drainToAudio(const clap_output_events_t *out)
     }
 }
 
-void SawFilter::handleNote(const clap_event_header_t *ev)
+void Interzone::handleNote(const clap_event_header_t *ev)
 {
     auto *n = reinterpret_cast<const clap_event_note_t *>(ev);
     switch (ev->type) {
@@ -396,7 +396,7 @@ void SawFilter::handleNote(const clap_event_header_t *ev)
     }
 }
 
-void SawFilter::handleEvent(const clap_event_header_t *ev, bool notes)
+void Interzone::handleEvent(const clap_event_header_t *ev, bool notes)
 {
     if (ev->space_id != CLAP_CORE_EVENT_SPACE_ID) {
         if (notes)
@@ -446,7 +446,7 @@ void SawFilter::handleEvent(const clap_event_header_t *ev, bool notes)
     }
 }
 
-void SawFilter::flush(const clap_input_events_t *in, const clap_output_events_t *out)
+void Interzone::flush(const clap_input_events_t *in, const clap_output_events_t *out)
 {
     drainToAudio(out);
     uint32_t n = in ? in->size(in) : 0;
@@ -458,7 +458,7 @@ void SawFilter::flush(const clap_input_events_t *in, const clap_output_events_t 
     }
 }
 
-void SawFilter::voiceEnded(const EndedVoice &v)
+void Interzone::voiceEnded(const EndedVoice &v)
 {
     // voices only end inside process(): from a note, a steal or the render
     if (!processOut_)
@@ -475,7 +475,7 @@ void SawFilter::voiceEnded(const EndedVoice &v)
     processOut_->try_push(processOut_, &ev.header);
 }
 
-clap_process_status SawFilter::process(const clap_process_t *p)
+clap_process_status Interzone::process(const clap_process_t *p)
 {
     auto *out = p->out_events;
     drainToAudio(out);
@@ -542,7 +542,7 @@ clap_process_status SawFilter::process(const clap_process_t *p)
     return CLAP_PROCESS_CONTINUE;
 }
 
-void SawFilter::measure(const float *samples, uint32_t frames)
+void Interzone::measure(const float *samples, uint32_t frames)
 {
     float peak = 0;
     for (uint32_t i = 0; i < frames; ++i) {
@@ -561,12 +561,12 @@ void SawFilter::measure(const float *samples, uint32_t frames)
     level_.store(levelState_, std::memory_order_relaxed);
 }
 
-std::array<uint64_t, 2> SawFilter::heldKeys() const
+std::array<uint64_t, 2> Interzone::heldKeys() const
 {
     return {held_[0].load(std::memory_order_relaxed), held_[1].load(std::memory_order_relaxed)};
 }
 
-void SawFilter::copyScope(std::array<float, kScopeSamples> &out) const
+void Interzone::copyScope(std::array<float, kScopeSamples> &out) const
 {
     // the newest 2 * kScopeSamples, from a rising zero crossing so a steady tone stands still
     constexpr uint32_t window = 2 * kScopeSamples;
@@ -585,10 +585,10 @@ void SawFilter::copyScope(std::array<float, kScopeSamples> &out) const
         out[i] = at(from + i);
 }
 
-bool SawFilter::saveState(const clap_ostream_t *stream)
+bool Interzone::saveState(const clap_ostream_t *stream)
 {
     drainToMain();
-    auto bytes = sawfilter::saveState(mainValues_);
+    auto bytes = valleyaudio_interzone::saveState(mainValues_);
     size_t done = 0;
     while (done < bytes.size()) {
         auto n = stream->write(stream, bytes.data() + done, bytes.size() - done);
@@ -599,7 +599,7 @@ bool SawFilter::saveState(const clap_ostream_t *stream)
     return true;
 }
 
-bool SawFilter::loadState(const clap_istream_t *stream)
+bool Interzone::loadState(const clap_istream_t *stream)
 {
     std::vector<uint8_t> bytes;
     uint8_t buf[256];
@@ -614,7 +614,7 @@ bool SawFilter::loadState(const clap_istream_t *stream)
             return false;
     }
     Values v;
-    if (!sawfilter::loadState(bytes.data(), bytes.size(), v))
+    if (!valleyaudio_interzone::loadState(bytes.data(), bytes.size(), v))
         return false;
     mainValues_ = v;
     sync_.load(v);
@@ -631,8 +631,8 @@ const clap_plugin_t *createPlugin(const clap_host_t *host)
 {
     if (!host)
         return nullptr;
-    auto *p = new SawFilter(host);
+    auto *p = new Interzone(host);
     return p->clapPlugin();
 }
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone

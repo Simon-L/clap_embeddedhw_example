@@ -18,7 +18,7 @@
 
 #include <cstring>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 namespace
@@ -27,9 +27,9 @@ namespace
 constexpr double kDragRange = 200.0;
 constexpr double kWheelStep = 0.02;
 
-SawFilter *self(const clap_plugin_t *p)
+Interzone *self(const clap_plugin_t *p)
 {
-    return SawFilter::from(p);
+    return Interzone::from(p);
 }
 
 Gui *guiOf(const clap_plugin_t *p)
@@ -66,7 +66,7 @@ bool sameState(const GuiState &a, const GuiState &b)
 }
 } // namespace
 
-Gui::Gui(SawFilter &p) : plugin(p) {}
+Gui::Gui(Interzone &p) : plugin(p) {}
 
 Gui::~Gui()
 {
@@ -199,4 +199,4 @@ const clap_plugin_posix_fd_support_t kFdExtension = {
     },
 };
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone

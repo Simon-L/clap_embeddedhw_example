@@ -19,7 +19,7 @@
 #include <cstdio>
 #include <string>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 using deh::Align;
@@ -344,4 +344,4 @@ void renderGui(Canvas &c, const GuiState &s)
                levelColour(n));
 }
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone

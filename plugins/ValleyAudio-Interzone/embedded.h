@@ -26,10 +26,10 @@
 #include <cstdint>
 #include <utility>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
-class SawFilter;
+class Interzone;
 
 extern const clap_plugin_embedded_hardware_t kEmbeddedExtension;
 
@@ -100,7 +100,7 @@ struct HardwareAudio
 class HardwareUi
 {
   public:
-    explicit HardwareUi(SawFilter &plugin);
+    explicit HardwareUi(Interzone &plugin);
 
     // [main-thread]
     void init();
@@ -140,7 +140,7 @@ class HardwareUi
     void rightStickMoved(double x, double y);
     DisplayState displayState() const;
 
-    SawFilter &plugin_;
+    Interzone &plugin_;
     const clap_host_t *host_{nullptr};
     const clap_host_embedded_hardware_t *hostHw_{nullptr};
     uint16_t space_{UINT16_MAX};
@@ -172,6 +172,6 @@ class HardwareUi
     uint32_t paintedWidth_{0}, paintedHeight_{0};
 };
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone
 
 #endif // SAW_FILTER_EMBEDDED_H

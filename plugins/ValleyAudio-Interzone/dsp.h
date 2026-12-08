@@ -22,7 +22,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 // a voice that finished, for CLAP_EVENT_NOTE_END
@@ -112,6 +112,6 @@ class Synth
   float glide_offset = 0.0;
 };
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone
 
 #endif // SAW_FILTER_DSP_H

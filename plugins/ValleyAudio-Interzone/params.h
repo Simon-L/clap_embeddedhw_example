@@ -23,7 +23,7 @@
 #include <string>
 #include <vector>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 // ids are stable: they are in saved state and host automation
@@ -77,6 +77,6 @@ bool loadState(const uint8_t *data, size_t size, Values &v);
 // far beyond any state we write, so a longer stream is not ours
 inline constexpr size_t kMaxStateBytes = 65536;
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone
 
 #endif // SAW_FILTER_PARAMS_H

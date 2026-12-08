@@ -21,10 +21,10 @@
 
 #include <memory>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
-class SawFilter;
+class Interzone;
 class Gui;
 
 // a native window showing the gui's canvas
@@ -53,10 +53,10 @@ extern const clap_plugin_posix_fd_support_t kFdExtension;
 class Gui
 {
   public:
-    explicit Gui(SawFilter &plugin);
+    explicit Gui(Interzone &plugin);
     ~Gui();
 
-    SawFilter &plugin;
+    Interzone &plugin;
     std::unique_ptr<View> view;
     deh::Canvas canvas{kGuiWidth, kGuiHeight};
 
@@ -94,6 +94,6 @@ class Gui
     double dragStartNorm_{0};
 };
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone
 
 #endif // SAW_FILTER_GUI_H

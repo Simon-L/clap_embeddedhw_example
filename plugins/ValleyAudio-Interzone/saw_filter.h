@@ -28,7 +28,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 extern const clap_plugin_descriptor_t kDescriptor;
@@ -36,15 +36,15 @@ const clap_plugin_t *createPlugin(const clap_host_t *host);
 
 class Gui;
 
-class SawFilter final : VoiceListener
+class Interzone final : VoiceListener
 {
   public:
-    explicit SawFilter(const clap_host_t *host);
-    ~SawFilter();
+    explicit Interzone(const clap_host_t *host);
+    ~Interzone();
 
-    static SawFilter *from(const clap_plugin_t *p)
+    static Interzone *from(const clap_plugin_t *p)
     {
-        return static_cast<SawFilter *>(p->plugin_data);
+        return static_cast<Interzone *>(p->plugin_data);
     }
     const clap_plugin_t *clapPlugin() const { return &plugin_; }
     const clap_host_t *host() const { return host_; }
@@ -126,6 +126,6 @@ class SawFilter final : VoiceListener
     std::array<std::atomic<uint64_t>, 2> held_{};
 };
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone
 
 #endif // SAW_FILTER_SAW_FILTER_H

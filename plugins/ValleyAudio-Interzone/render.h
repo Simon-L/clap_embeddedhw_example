@@ -22,7 +22,7 @@
 #include <array>
 #include <cstdint>
 
-namespace sawfilter
+namespace valleyaudio_interzone
 {
 
 inline constexpr int kScopeSamples = 256;
@@ -80,6 +80,6 @@ deh::Color paramColour(int index);
 // "C4" for 60
 const char *noteName(int key, char *buf, size_t size);
 
-} // namespace sawfilter
+} // namespace valleyaudio_interzone
 
 #endif // SAW_FILTER_RENDER_H
