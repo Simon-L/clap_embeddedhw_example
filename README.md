@@ -1,6 +1,6 @@
-# CLAP Embedded hardware extension example
+# CLAP Embedded hardware extension examples
 
-This is just the example in https://github.com/baconpaul/dev_embedded_host refactored into a separate plugin to figure out the extension better
+This is just a continuation of the example in https://github.com/baconpaul/dev_embedded_host refactored into separate plugins to give developers a base to work on when developping for this ext.
 
 The commits were made incrementally so that the steps taken are clear
 
