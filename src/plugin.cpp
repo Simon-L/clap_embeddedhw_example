@@ -200,7 +200,7 @@ const clap_plugin_descriptor_t kDescriptor = {
     CLAP_VERSION_INIT,
     "org.dev-embedded-host.embeddedhw_example",
     "Embedded hardware example",
-    "dev_embedded_host",
+    "",
     "",
     "",
     "",
