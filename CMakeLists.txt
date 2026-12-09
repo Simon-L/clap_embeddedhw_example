@@ -39,3 +39,4 @@ set_target_properties(deh-canvas PROPERTIES POSITION_INDEPENDENT_CODE ON
 
 add_subdirectory(plugins/ValleyAudio-Interzone)
 add_subdirectory(plugins/saw_filter)
+add_subdirectory(plugins/faust)

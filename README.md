@@ -21,3 +21,12 @@ The original example in https://github.com/baconpaul/dev_embedded_host, a saw in
 
 Based on https://valleyaudio.github.io/rack/interzone/  
 This plugin expects https://framagit.org/acidsoft/ValleyInterzone-plugin to be cloned in `plugins/ValleyAudio-Interzone/lib/ValleyInterzone-plugin`
+
+## Faust DSP
+
+> `plugins/faust`
+
+Basic polyphonic synth using examples from the online Faust IDE  
+Change the #include in dsp.h to change the synth
+
+Any faust dsp file that uses the standard "gate" and "freq" should work with minimal changes: it is required to add a v/h bargraph called "env" to provide the current volume of independent voices so they can be reused when it decays near silent.
