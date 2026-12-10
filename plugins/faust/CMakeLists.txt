@@ -8,6 +8,8 @@ add_library(faust MODULE
     plugin.cpp
     render.cpp)
 
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
+
 target_link_libraries(faust PRIVATE deh-warnings)
 # built next to the host, never installed into the user's plugin folders
 set_target_properties(faust PROPERTIES

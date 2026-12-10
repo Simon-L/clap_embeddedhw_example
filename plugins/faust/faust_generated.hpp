@@ -2,11 +2,11 @@
 author: "Remi Chapelle"
 name: "churchOrgan"
 Code generated with Faust 2.95.5 (https://faust.grame.fr)
-Compilation options: -lang cpp -fpga-mem-th 4 -ec -ct 1 -cn organ -scn class -es 1 -mcd 16 -mdd 1024 -mdy 33 -single -ftz 0 -vec -lv 0 -vs 32
+Compilation options: -lang cpp -fpga-mem-th 4 -cm -ec -ct 1 -cn ehw_dsp_gen -scn ehw_dsp -es 1 -mcd 16 -mdd 1024 -mdy 33 -single -ftz 0 -vec -lv 0 -vs 32
 ------------------------------------------------------------ */
 
-#ifndef  __organ_H__
-#define  __organ_H__
+#ifndef  __ehw_dsp_gen_H__
+#define  __ehw_dsp_gen_H__
 
 #ifndef FAUSTFLOAT
 #define FAUSTFLOAT float
@@ -25,7 +25,7 @@ inline int faust_wrap_mul(int a, int b) { return int((unsigned int)a * (unsigned
 
 
 #ifndef FAUSTCLASS 
-#define FAUSTCLASS organ
+#define FAUSTCLASS ehw_dsp_gen
 #endif
 
 #ifdef __APPLE__ 
@@ -39,7 +39,7 @@ inline int faust_wrap_mul(int a, int b) { return int((unsigned int)a * (unsigned
 #define RESTRICT __restrict__
 #endif
 
-class organSIG0 {
+class ehw_dsp_genSIG0 {
 	
   private:
 	
@@ -49,14 +49,14 @@ class organSIG0 {
 	
   public:
 	
-	int getNumInputsorganSIG0() {
+	int getNumInputsehw_dsp_genSIG0() {
 		return 0;
 	}
-	int getNumOutputsorganSIG0() {
+	int getNumOutputsehw_dsp_genSIG0() {
 		return 1;
 	}
 	
-	void instanceInitorganSIG0(int sample_rate) {
+	void instanceInitehw_dsp_genSIG0(int sample_rate) {
 		fSampleRate = sample_rate;
 		for (int l42 = 0; l42 < 2; l42 = faust_wrap_add(l42, 1)) {
 			iVec2[l42] = 0;
@@ -66,7 +66,7 @@ class organSIG0 {
 		}
 	}
 	
-	void fillorganSIG0(int count, float* table) {
+	void fillehw_dsp_genSIG0(int count, float* table) {
 		for (int i1 = 0; i1 < count; i1 = faust_wrap_add(i1, 1)) {
 			iVec2[0] = 1;
 			iRec40[0] = (faust_wrap_add(iVec2[1], iRec40[1])) % 65536;
@@ -78,10 +78,10 @@ class organSIG0 {
 
 };
 
-static organSIG0* neworganSIG0() { return (organSIG0*)new organSIG0(); }
-static void deleteorganSIG0(organSIG0* dsp) { delete dsp; }
+static ehw_dsp_genSIG0* newehw_dsp_genSIG0() { return (ehw_dsp_genSIG0*)new ehw_dsp_genSIG0(); }
+static void deleteehw_dsp_genSIG0(ehw_dsp_genSIG0* dsp) { delete dsp; }
 
-static float ftbl0organSIG0[65536];
+static float ftbl0ehw_dsp_genSIG0[65536];
 
 class ehw_dsp_gen : public ehw_dsp {
 	
@@ -266,6 +266,7 @@ class ehw_dsp_gen : public ehw_dsp {
 	float fSlow103;
 	FAUSTFLOAT fHslider8;
 	float fSlow104;
+	FAUSTFLOAT fHbargraph0;
 	
  public:
 	ehw_dsp_gen() {
@@ -281,7 +282,7 @@ class ehw_dsp_gen : public ehw_dsp {
 		m->declare("author", "Remi Chapelle");
 		m->declare("basics.lib/name", "Faust Basic Element Library");
 		m->declare("basics.lib/version", "1.23.10");
-		m->declare("compile_options", "-lang cpp -fpga-mem-th 4 -ec -ct 1 -cn organ -scn class -es 1 -mcd 16 -mdd 1024 -mdy 33 -single -ftz 0 -vec -lv 0 -vs 32");
+		m->declare("compile_options", "-lang cpp -fpga-mem-th 4 -cm -ec -ct 1 -cn ehw_dsp_gen -scn ehw_dsp -es 1 -mcd 16 -mdd 1024 -mdy 33 -single -ftz 0 -vec -lv 0 -vs 32");
 		m->declare("filename", "churchOrgan.dsp");
 		m->declare("maths.lib/author", "GRAME");
 		m->declare("maths.lib/copyright", "GRAME");
@@ -307,10 +308,10 @@ class ehw_dsp_gen : public ehw_dsp {
 	}
 	
 	static void classInit(int sample_rate) {
-		organSIG0* sig0 = neworganSIG0();
-		sig0->instanceInitorganSIG0(sample_rate);
-		sig0->fillorganSIG0(65536, ftbl0organSIG0);
-		deleteorganSIG0(sig0);
+		ehw_dsp_genSIG0* sig0 = newehw_dsp_genSIG0();
+		sig0->instanceInitehw_dsp_genSIG0(sample_rate);
+		sig0->fillehw_dsp_genSIG0(65536, ftbl0ehw_dsp_genSIG0);
+		deleteehw_dsp_genSIG0(sig0);
 	}
 	
 	virtual void instanceConstants(int sample_rate) {
@@ -522,6 +523,7 @@ class ehw_dsp_gen : public ehw_dsp {
 		ui_interface->addHorizontalSlider("noise gain", &fHslider8, FAUSTFLOAT(0.01f), FAUSTFLOAT(0.0f), FAUSTFLOAT(1.0f), FAUSTFLOAT(0.001f));
 		ui_interface->declare(&fButton0, "10", "");
 		ui_interface->addButton("gate", &fButton0);
+		ui_interface->addHorizontalBargraph("env", &fHbargraph0, FAUSTFLOAT(0.0f), FAUSTFLOAT(1.0f));
 		ui_interface->closeBox();
 	}
 	
@@ -1317,7 +1319,8 @@ class ehw_dsp_gen : public ehw_dsp {
 			/* Vectorizable loop 43 */
 			/* Compute code */
 			for (int i = 0; i < vsize; i = faust_wrap_add(i, 1)) {
-				output0[i] += static_cast<FAUSTFLOAT>(fSlow97 * (fSlow98 * (ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec0[i] >> 6)), 65535))] + 0.8f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec2[i] >> 6)), 65535))] + 0.6f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec4[i] >> 6)), 65535))] + 0.4f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec6[i] >> 6)), 65535))]) + fSlow99 * (0.5f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec8[i] >> 6)), 65535))] + 0.3f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec10[i] >> 6)), 65535))] + 0.15f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec12[i] >> 6)), 65535))] + 0.8f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec14[i] >> 6)), 65535))] + 0.6f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec16[i] >> 6)), 65535))] + 0.5f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec18[i] >> 6)), 65535))]) + fSlow100 * (0.3f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec20[i] >> 6)), 65535))] + 0.9f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec22[i] >> 6)), 65535))] + 0.6f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec24[i] >> 6)), 65535))] + 0.1f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec26[i] >> 6)), 65535))]) + fSlow101 * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec28[i] >> 6)), 65535))] + fSlow102 * (0.3f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec30[i] >> 6)), 65535))] + 0.5f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec32[i] >> 6)), 65535))]) + fSlow103 * (0.7f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec34[i] >> 6)), 65535))] + 0.2f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec36[i] >> 6)), 65535))]) + fSlow104 * static_cast<float>(iRec38[i])) * (fSlow96 + fRec39[i]));
+				fHbargraph0 = static_cast<FAUSTFLOAT>(fSlow96 + fRec39[i]);
+				output0[i] = static_cast<FAUSTFLOAT>(fSlow97 * (fSlow98 * (ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec0[i] >> 6)), 65535))] + 0.8f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec2[i] >> 6)), 65535))] + 0.6f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec4[i] >> 6)), 65535))] + 0.4f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec6[i] >> 6)), 65535))]) + fSlow99 * (0.5f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec8[i] >> 6)), 65535))] + 0.3f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec10[i] >> 6)), 65535))] + 0.15f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec12[i] >> 6)), 65535))] + 0.8f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec14[i] >> 6)), 65535))] + 0.6f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec16[i] >> 6)), 65535))] + 0.5f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec18[i] >> 6)), 65535))]) + fSlow100 * (0.3f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec20[i] >> 6)), 65535))] + 0.9f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec22[i] >> 6)), 65535))] + 0.6f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec24[i] >> 6)), 65535))] + 0.1f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec26[i] >> 6)), 65535))]) + fSlow101 * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec28[i] >> 6)), 65535))] + fSlow102 * (0.3f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec30[i] >> 6)), 65535))] + 0.5f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec32[i] >> 6)), 65535))]) + fSlow103 * (0.7f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec34[i] >> 6)), 65535))] + 0.2f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec36[i] >> 6)), 65535))]) + fSlow104 * static_cast<float>(iRec38[i])) * static_cast<float>(fHbargraph0)) + output0[i];
 			}
 		}
 		/* Remaining frames */
@@ -1897,7 +1900,8 @@ class ehw_dsp_gen : public ehw_dsp {
 			/* Vectorizable loop 43 */
 			/* Compute code */
 			for (int i = 0; i < vsize; i = faust_wrap_add(i, 1)) {
-				output0[i] += static_cast<FAUSTFLOAT>(fSlow97 * (fSlow98 * (ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec0[i] >> 6)), 65535))] + 0.8f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec2[i] >> 6)), 65535))] + 0.6f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec4[i] >> 6)), 65535))] + 0.4f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec6[i] >> 6)), 65535))]) + fSlow99 * (0.5f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec8[i] >> 6)), 65535))] + 0.3f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec10[i] >> 6)), 65535))] + 0.15f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec12[i] >> 6)), 65535))] + 0.8f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec14[i] >> 6)), 65535))] + 0.6f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec16[i] >> 6)), 65535))] + 0.5f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec18[i] >> 6)), 65535))]) + fSlow100 * (0.3f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec20[i] >> 6)), 65535))] + 0.9f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec22[i] >> 6)), 65535))] + 0.6f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec24[i] >> 6)), 65535))] + 0.1f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec26[i] >> 6)), 65535))]) + fSlow101 * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec28[i] >> 6)), 65535))] + fSlow102 * (0.3f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec30[i] >> 6)), 65535))] + 0.5f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec32[i] >> 6)), 65535))]) + fSlow103 * (0.7f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec34[i] >> 6)), 65535))] + 0.2f * ftbl0organSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec36[i] >> 6)), 65535))]) + fSlow104 * static_cast<float>(iRec38[i])) * (fSlow96 + fRec39[i]));
+				fHbargraph0 = static_cast<FAUSTFLOAT>(fSlow96 + fRec39[i]);
+				output0[i] = static_cast<FAUSTFLOAT>(fSlow97 * (fSlow98 * (ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec0[i] >> 6)), 65535))] + 0.8f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec2[i] >> 6)), 65535))] + 0.6f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec4[i] >> 6)), 65535))] + 0.4f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec6[i] >> 6)), 65535))]) + fSlow99 * (0.5f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec8[i] >> 6)), 65535))] + 0.3f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec10[i] >> 6)), 65535))] + 0.15f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec12[i] >> 6)), 65535))] + 0.8f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec14[i] >> 6)), 65535))] + 0.6f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec16[i] >> 6)), 65535))] + 0.5f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec18[i] >> 6)), 65535))]) + fSlow100 * (0.3f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec20[i] >> 6)), 65535))] + 0.9f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec22[i] >> 6)), 65535))] + 0.6f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec24[i] >> 6)), 65535))] + 0.1f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec26[i] >> 6)), 65535))]) + fSlow101 * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec28[i] >> 6)), 65535))] + fSlow102 * (0.3f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec30[i] >> 6)), 65535))] + 0.5f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec32[i] >> 6)), 65535))]) + fSlow103 * (0.7f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec34[i] >> 6)), 65535))] + 0.2f * ftbl0ehw_dsp_genSIG0[std::max<int>(0, std::min<int>(static_cast<int>(0.00390625f * static_cast<float>(iRec36[i] >> 6)), 65535))]) + fSlow104 * static_cast<float>(iRec38[i])) * static_cast<float>(fHbargraph0)) + output0[i];
 			}
 		}
 	}

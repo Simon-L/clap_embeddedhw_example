@@ -17,7 +17,7 @@ set_target_properties(saw_filter PROPERTIES
 
 target_include_directories(saw_filter PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_definitions(saw_filter PRIVATE EMBEDDEDHW_EXAMPLE_VERSION="${PROJECT_VERSION}")
-target_link_libraries(saw_filter PUBLIC deh-clap-headers deh-canvas interzone_lib PRIVATE deh-warnings)
+target_link_libraries(saw_filter PUBLIC deh-clap-headers deh-canvas PRIVATE deh-warnings)
 set_target_properties(saw_filter PROPERTIES
     POSITION_INDEPENDENT_CODE ON
     CXX_VISIBILITY_PRESET hidden
