@@ -2,10 +2,7 @@
 
 This is just a continuation of the example in https://github.com/baconpaul/dev_embedded_host refactored into separate plugins to give developers a base to work on when developping for this ext.
 
-The commits were made incrementally so that the steps taken are clear
-
-
-> ⚠️ Far from ready, this is full of commented-out code and the names don't reflect the actual implementation :)
+> ⚠️ Work in progress
 
 ![](doc/screenshot.png)
 
@@ -30,3 +27,7 @@ Basic polyphonic synth using examples from the online Faust IDE
 Change the #include in dsp.h to change the synth
 
 Any faust dsp file that uses the standard "gate" and "freq" should work with minimal changes: it is required to add a v/h bargraph called "env" to provide the current volume of independent voices so they can be reused when it decays near silent.
+
+The plugin supports some Faust metadata:  
+- add a `"[ParamA]"` through D key to an hslider() to have it used by the plugins, ranges and values are automatically mapped
+- patch name and author fields are also used if present
