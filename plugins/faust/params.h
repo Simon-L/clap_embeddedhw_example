@@ -32,10 +32,11 @@ enum ParamId : clap_id
     kParamA = 1,
     kParamB = 2,
     kParamC = 3,
-    kVolume = 4,
+    kParamD = 4,
+    kVolume = 5,
 };
 
-inline constexpr int kNumParams = 4;
+inline constexpr int kNumParams = 5;
 
 struct ParamSpec
 {
@@ -45,11 +46,13 @@ struct ParamSpec
     double min, max, def;
 };
 
-// cutoff is stored 0..1 and shown in Hz, so a host's linear control sweeps it in octaves
-inline constexpr std::array<ParamSpec, kNumParams> kParams = {{
+inline std::string patch_author;
+inline std::string patch_name;
+inline std::array<ParamSpec, kNumParams> kParams = {{
     {kParamA, "ParamA", "", 0.0, 1.0, 0.5},
     {kParamB, "ParamB", "", 0.0, 1.0, 0.5},
     {kParamC, "ParamC", "", 0.0, 1.0, 0.5},
+    {kParamD, "ParamD", "", 0.0, 1.0, 0.5},
     {kVolume, "Volume", "dB", -60.0, 6.0, -6.0},
 }};
 

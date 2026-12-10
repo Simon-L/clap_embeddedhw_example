@@ -15,6 +15,7 @@
 #include "faust_ehw.h"
 
 #include "gui.h"
+#include "params.h"
 
 #include <algorithm>
 #include <cmath>
@@ -631,6 +632,19 @@ const clap_plugin_t *createPlugin(const clap_host_t *host)
 {
     if (!host)
         return nullptr;
+    ehw_dsp_gen dsp_ui;
+    dsp_ui.init(48000);
+    dsp_ui.setup();
+    for (int p = 0; p < 4; p++) {
+        if (dsp_ui.ui.params[p].first) {
+            kParams[p].name = dsp_ui.ui.params[p].second.name;
+            kParams[p].min = dsp_ui.ui.params[p].second.min;
+            kParams[p].max = dsp_ui.ui.params[p].second.max;
+            kParams[p].def = dsp_ui.ui.params[p].second.def;
+        }
+    }
+    patch_name = dsp_ui.getPatch_name();
+    patch_author = dsp_ui.getPatch_author();
     auto *p = new Faust_Ehw_Example(host);
     return p->clapPlugin();
 }

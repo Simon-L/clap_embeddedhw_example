@@ -54,8 +54,6 @@ void Synth::setParam(clap_id id, double value)
     if (i < 0)
         return;
     target_[(size_t)i] = clampValue(i, value);
-    if (id == kParamC)
-        updateRelease();
 }
 
 void Synth::snapParams(const Values &v)
@@ -153,13 +151,17 @@ void Synth::render(float *left, float *right, uint32_t frames)
         if (!v.active)
             continue;
         outputs[0] = l;
+        dsp_voices[v.index]->setParamA(target_[0]);
+        dsp_voices[v.index]->setParamB(target_[1]);
+        dsp_voices[v.index]->setParamC(target_[2]);
+        dsp_voices[v.index]->setParamD(target_[3]);
         dsp_voices[v.index]->control();
         dsp_voices[v.index]->compute(frames, nullptr, outputs);
         if (!v.gate && dsp_voices[v.index]->env() < kSilent)
             endVoice(v, n - 1);
     }
 
-    double gainTarget = dbToGain(target_[3]);
+    double gainTarget = dbToGain(target_[4]);
     for (uint32_t i = 0; i < n; ++i) {
         gain_ += (gainTarget - gain_) * smooth_;
         // soft clip, so eight resonant voices at full volume stay below 0 dBFS

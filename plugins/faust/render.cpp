@@ -13,6 +13,7 @@
  */
 
 #include "render.h"
+#include "params.h"
 
 #include <algorithm>
 #include <cmath>
@@ -94,7 +95,7 @@ Grid gridFor(int width, int height)
 Rect regionRect(const Grid &R, int region, bool sticks)
 {
     if (region >= kRegionFirstRow && region < kRegionScope)
-        return R(6, 20 + (region - kRegionFirstRow) * 25, 308, 23);
+        return R(6, 20 + (region - kRegionFirstRow) * 16, 308, 16);
     switch (region) {
     case kRegionHeader:
         return R(0, 0, 320, 20);
@@ -145,7 +146,8 @@ void drawKeyboard(Canvas &c, const Rect &r, int lowKey, int octaves,
 Color paramColour(int index)
 {
     static constexpr Color colours[kNumParams] = {rgb(255, 150, 50), rgb(110, 220, 120),
-                                                  rgb(90, 170, 255), rgb(240, 110, 190)};
+                                                  rgb(90, 170, 255), rgb(240, 110, 190),
+                                                  rgb(82, 72, 156)};
     return index >= 0 && index < kNumParams ? colours[index] : kText;
 }
 
@@ -161,7 +163,12 @@ namespace
 {
 void drawHeader(Canvas &c, const Grid &R, const DisplayState &s)
 {
-    c.text(R(8, 6, 200, 8), "Faust DSP example", kText, R.u, Align::Start, Align::Start);
+    if (patch_author.size() > 0) {
+        c.text(R(8, 6, 200, 8), patch_name.size() > 0 ? std::string_view(patch_name).substr(0, 14) : "Faust DSP example", kText, R.u, Align::Start, Align::Start);
+        c.text(R(115, 8, 200, 10), patch_author.size() > 0 ? std::string("by ") + std::string(patch_author).substr(0, 29) + std::string(patch_author.size() > 29 ? "..." : "") : "", kText, 1, Align::Start, Align::Start);
+    } else {
+        c.text(R(8, 6, 200, 8), patch_name, kText, R.u, Align::Start, Align::Start);
+    }
     char octave[16];
     std::snprintf(octave, sizeof(octave), "OCT %+d", s.octave);
     c.text(R(8, 6, 304, 8), octave, kDim, R.u, Align::End, Align::Start);
@@ -170,8 +177,8 @@ void drawHeader(Canvas &c, const Grid &R, const DisplayState &s)
 void drawRow(Canvas &c, const Grid &R, const DisplayState &s, int i)
 {
     int u = R.u;
-    int y = 20 + i * 25;
-    auto row = R(6, y, 308, 23);
+    int y = 20 + i * 16;
+    auto row = R(6, y, 308, 16);
     bool sel = i == s.selected;
     auto colour = paramColour(i);
     if (sel) {
@@ -182,7 +189,7 @@ void drawRow(Canvas &c, const Grid &R, const DisplayState &s, int i)
            Align::Start);
     auto value = formatValue(kParams[(size_t)i].id, s.values[(size_t)i]);
     c.text(R(12, y + 4, 296, 8), value, sel ? colour : kDim, u, Align::End, Align::Start);
-    auto bar = R(12, y + 15, 296, 4);
+    auto bar = R(12 + 120, y + 5, 120, 4);
     c.fillRect(bar, kTrack);
     int filled = (int)std::lround(bar.w * toNormalised(i, s.values[(size_t)i]));
     c.fillRect({bar.x, bar.y, filled, bar.h}, sel ? colour : deh::mix(colour, kTrack, 110));

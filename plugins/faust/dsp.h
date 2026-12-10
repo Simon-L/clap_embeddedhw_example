@@ -17,7 +17,9 @@
 
 #include "params.h"
 #include "faust_arch.hpp"
-#include "faust_generated2.hpp"
+#include "faust_generated.hpp"
+// #include "faust_generated2.hpp"
+// #include "faust_generated3.hpp"
 
 #include <array>
 #include <cstdint>
